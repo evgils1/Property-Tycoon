@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 using UnityEngine;
 
 public class WaypointManager : MonoBehaviour
@@ -9,6 +10,8 @@ public class WaypointManager : MonoBehaviour
     public bool isMoving;
     public int waypointIndex;
     public float moveSpeed;
+    public bool isLoop;
+
     DiceRoll dice;
 
     // Start is called before the first frame update
@@ -32,17 +35,15 @@ public class WaypointManager : MonoBehaviour
             return;
         }
 
-        if (waypointIndex<dice.diceFaceNum)
-        { 
-            transform.position = Vector3.MoveTowards(current: transform.position, target: WayPoints[waypointIndex].position, maxDistanceDelta: Time.deltaTime * moveSpeed);
+        transform.position = Vector3.MoveTowards(current: transform.position, target: WayPoints[waypointIndex].position, maxDistanceDelta: Time.deltaTime * moveSpeed);
 
-            var distance = Vector3.Distance(a:transform.position, b:WayPoints[waypointIndex].position);
-            if (distance <= 0.05f)
-            {
-               waypointIndex++;
-            }
+        var distance = Vector3.Distance(a:transform.position, b:WayPoints[waypointIndex].position);
+        if (distance <= 0.05f)
+        {
+            waypointIndex++;
 
         }
+
        
     }
 }
