@@ -162,7 +162,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 58679303}
-  - component: {fileID: 58679304}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -186,63 +185,6 @@ Transform:
   - {fileID: 1576640629}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &58679304
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 58679302}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b6073a84d0db26e4d9504f3afaded704, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  WayPoints:
-  - {fileID: 650034214}
-  - {fileID: 1328315899}
-  - {fileID: 816891343}
-  - {fileID: 1122614229}
-  - {fileID: 300251193}
-  - {fileID: 1024070740}
-  - {fileID: 195180682}
-  - {fileID: 77206835}
-  - {fileID: 1048873250}
-  - {fileID: 1396812335}
-  - {fileID: 1228781248}
-  - {fileID: 500828464}
-  - {fileID: 118314549}
-  - {fileID: 1497599010}
-  - {fileID: 2104447481}
-  - {fileID: 816954380}
-  - {fileID: 1575022816}
-  - {fileID: 403131847}
-  - {fileID: 534790064}
-  - {fileID: 571247037}
-  - {fileID: 862001754}
-  - {fileID: 1367526769}
-  - {fileID: 845730289}
-  - {fileID: 132744787}
-  - {fileID: 2032366662}
-  - {fileID: 2022925151}
-  - {fileID: 2108228541}
-  - {fileID: 41916795}
-  - {fileID: 1157151025}
-  - {fileID: 1526458504}
-  - {fileID: 2024862507}
-  - {fileID: 1265098390}
-  - {fileID: 1322626132}
-  - {fileID: 1860348559}
-  - {fileID: 1894880787}
-  - {fileID: 93814256}
-  - {fileID: 1715727931}
-  - {fileID: 495885991}
-  - {fileID: 1630784004}
-  - {fileID: 1601551312}
-  isMoving: 0
-  waypointIndex: 0
-  moveSpeed: 5
-  isLoop: 1
 --- !u!1 &77206834
 GameObject:
   m_ObjectHideFlags: 0
@@ -434,7 +376,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -517,6 +459,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7b1755fe9592eb4aab5d575e24d37f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  faceNum: 0
 --- !u!1 &300251192
 GameObject:
   m_ObjectHideFlags: 0
@@ -918,10 +861,10 @@ BoxCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.4, y: 1.4, z: 1.4}
+  m_Size: {x: 1.57, y: 1.4, z: 1.4}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &764937938
 MeshRenderer:
@@ -1034,10 +977,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxRandomForceValue: 3000
-  startRollingForce: 500
+  startRollingForce: 100
   forceX: 0
   forceY: 0
   forceZ: 0
+  rolltaken: 0
   diceFaceNum: 0
 --- !u!1 &816891342
 GameObject:
@@ -1248,13 +1192,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.824225, z: -0.5662624, w: 0}
-  m_LocalPosition: {x: 0.17, y: 7.14, z: 3.63}
+  m_LocalRotation: {x: 0.12389706, y: -0.4614853, z: 0.06526826, w: 0.8760257}
+  m_LocalPosition: {x: 7.37, y: 3.84, z: -4.29}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 68.98, y: 180, z: 0}
+  m_LocalEulerAnglesHint: {x: 16.1, y: -55.56, z: 0}
 --- !u!1 &1024070739
 GameObject:
   m_ObjectHideFlags: 0
@@ -1829,6 +1773,7 @@ GameObject:
   - component: {fileID: 1576640632}
   - component: {fileID: 1576640631}
   - component: {fileID: 1576640630}
+  - component: {fileID: 1576640633}
   m_Layer: 0
   m_Name: Capsule
   m_TagString: Untagged
@@ -1844,13 +1789,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1576640628}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0.004537886, z: 0, w: 0.99998975}
+  m_LocalPosition: {x: 2.11, y: 0.09, z: -1.96}
   m_LocalScale: {x: 0.55, y: 0.55, z: 0.55}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 58679303}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0.52, z: 0}
 --- !u!136 &1576640630
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1870,8 +1815,8 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
+  m_Radius: 0
+  m_Height: 0.42
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1576640631
@@ -1924,6 +1869,62 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1576640628}
   m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1576640633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1576640628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0015fcb96d20d7f41a400d162d77cb50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waypoints:
+  - {fileID: 650034213}
+  - {fileID: 1328315898}
+  - {fileID: 816891342}
+  - {fileID: 1122614228}
+  - {fileID: 300251192}
+  - {fileID: 1024070739}
+  - {fileID: 195180681}
+  - {fileID: 77206834}
+  - {fileID: 1048873249}
+  - {fileID: 1396812334}
+  - {fileID: 1228781247}
+  - {fileID: 500828463}
+  - {fileID: 118314548}
+  - {fileID: 1497599009}
+  - {fileID: 2104447480}
+  - {fileID: 816954379}
+  - {fileID: 1575022815}
+  - {fileID: 403131846}
+  - {fileID: 534790063}
+  - {fileID: 571247036}
+  - {fileID: 862001753}
+  - {fileID: 1367526768}
+  - {fileID: 845730288}
+  - {fileID: 132744786}
+  - {fileID: 2032366661}
+  - {fileID: 2022925150}
+  - {fileID: 2108228540}
+  - {fileID: 41916794}
+  - {fileID: 1157151024}
+  - {fileID: 1526458503}
+  - {fileID: 2024862506}
+  - {fileID: 1265098389}
+  - {fileID: 1322626131}
+  - {fileID: 1860348558}
+  - {fileID: 1894880786}
+  - {fileID: 93814255}
+  - {fileID: 1715727930}
+  - {fileID: 495885990}
+  - {fileID: 1630784003}
+  - {fileID: 1601551311}
+  speed: 2
+  spacenum: 0
+  Player: {fileID: 1576640628}
 --- !u!1 &1601551311
 GameObject:
   m_ObjectHideFlags: 0

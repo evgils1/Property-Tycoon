@@ -12,6 +12,7 @@ public class DiceRoll : MonoBehaviour
     [SerializeField] private float maxRandomForceValue, startRollingForce;
 
     public float forceX, forceY, forceZ;
+    public bool rolltaken = false;
 
     public int diceFaceNum;
 
@@ -33,7 +34,7 @@ public class DiceRoll : MonoBehaviour
         }
     }
 
-    private void RollDice()
+    public void RollDice()
     {
         body.isKinematic = false;
 
@@ -43,7 +44,9 @@ public class DiceRoll : MonoBehaviour
 
         body.AddForce(Vector3.up * startRollingForce);
         body.AddTorque(forceX, forceY, forceZ);
-        
+        rolltaken = true;
+        Debug.Log("Dice rolled, rolltaken: " + rolltaken); // Debug log for rolltaken
+
     }
 
     private void Initalise()
@@ -51,5 +54,6 @@ public class DiceRoll : MonoBehaviour
         body = GetComponent<Rigidbody>();
         body.isKinematic = true;
         transform.rotation = new Quaternion(UnityEngine.Random.Range(0, 360), UnityEngine.Random.Range(0, 306), UnityEngine.Random.Range(0, 360), 0);
+        
     }
 }
