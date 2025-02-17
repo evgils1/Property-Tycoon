@@ -7,20 +7,27 @@ using UnityEngine;
 public class DiceFaceDetector : MonoBehaviour
 {
     DiceRoll dice;
+    public int faceNum;
 
     private void Awake()
     {
         dice = FindObjectOfType<DiceRoll>();
+        if (dice == null)
+        {
+            Debug.LogError("DiceRoll component not found.");
+        }
     }
 
     private void OnTriggerStay(Collider other)
     {
-        if (dice != null)
+        if (dice != null && dice.rolltaken && dice.GetComponent<Rigidbody>().velocity.magnitude < 0.2f) // Check if dice has stopped
         {
-            if (dice.GetComponent<Rigidbody>().velocity == Vector3.zero)
-            {
-                dice.diceFaceNum = int.Parse(other.name);
-            }
+            int v = int.Parse(other.name) + 1;
+            faceNum = v; // Parse face number from the collider's name
+            Debug.Log("FaceNum detected: " + faceNum); // Debug log for faceNum
+
         }
+       
     }
 }
+    
