@@ -355,7 +355,7 @@
 "Assets/DiceScript.cs"
 "Assets/Scripts/DiceFaceDetector.cs"
 "Assets/Scripts/DiceRoll.cs"
-"Assets/Scripts/WaypointManager.cs"
+"Assets/Scripts/Movement.cs"
 "Assets/ThrowDiceButton.cs"
 -langversion:9.0
 /deterministic
