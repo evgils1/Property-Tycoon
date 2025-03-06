@@ -3,7 +3,43 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Jail
+  - SiratMews
+  - GhengisCrescent
+  - PotLuck
+  - IbisClose
+  - PortsladeStation
+  - OpportunityKnocks
+  - JamesWebbWay
+  - SuperTax
+  - TuringHeights
+  - GoCollect200
+  - TheOldCreek
+  - GangstersParadise
+  - IncomeTax
+  - BrightonStation
+  - TheAngelsDelight
+  - PotterAvenue
+  - GrangerDrive
+  - JailOrVisiting
+  - SkywalkerDrive
+  - TeslaPowerCo
+  - WookieHole
+  - ReyLane
+  - HoveStation
+  - BishopDrive
+  - DunhamStreet
+  - BroylesLane
+  - FreeParking
+  - YuFeiSquare
+  - MulanRouge
+  - HanXinGardens
+  - FalmerStation
+  - ShatnerClose
+  - PicardAvenue
+  - EdisonWater
+  - CrusherCreek
   layers:
   - Default
   - TransparentFX
