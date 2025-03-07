@@ -354,6 +354,8 @@
 -analyzer:"C:/Program Files/Unity/Hub/Editor/2022.3.48f1/Editor/Data/Tools/Unity.SourceGenerators/Unity.SourceGenerators.dll"
 "Assets/Scripts/DiceFaceDetector.cs"
 "Assets/Scripts/DiceRoll.cs"
+"Assets/Scripts/MonopolyBoardClass.cs"
+"Assets/Scripts/Movement.cs"
 "Assets/Scripts/WaypointManager.cs"
 -langversion:9.0
 /deterministic
