@@ -20,7 +20,7 @@ public class Movement : MonoBehaviour
         dice = FindObjectOfType<DiceRoll>();  // Find the DiceRoll component in the scene
         detector = FindObjectOfType<DiceFaceDetector>();  // Find the DiceFaceDetector component in the scene
     }
-
+    /*
     private void Update()
     {
         // Only move the player when the dice has been rolled
@@ -79,5 +79,5 @@ public class Movement : MonoBehaviour
                
             }
         }
-    }
+    }*/
 }
