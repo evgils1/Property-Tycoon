@@ -84,7 +84,7 @@ public class Movement : MonoBehaviour
                 p2turn = true;
             }
         }
-        if (p2turn)  // Player 2's turn
+        /**if (p2turn)  // Player 2's turn
         {
             if (detector.faceNum > 0 && detector.faceNumDice2 > 0)  // Only move if a valid dice face number was detected
             {
@@ -101,7 +101,7 @@ public class Movement : MonoBehaviour
                 p2turn = false;  // Switch turn to Player 3
                 p3turn = true;
             }
-        }
+        }*/
     }
 
     private IEnumerator MovePlayerThroughWaypoints(GameObject Player)

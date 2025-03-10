@@ -353,6 +353,7 @@
 -analyzer:"/Applications/Unity/Hub/Editor/2022.3.48f1/Unity.app/Contents/Tools/Unity.SourceGenerators/Unity.SourceGenerators.dll"
 "Assets/Scripts/DiceFaceDetector.cs"
 "Assets/Scripts/DiceRoll.cs"
+"Assets/Scripts/GameController.cs"
 "Assets/Scripts/Movement.cs"
 -langversion:9.0
 /deterministic
