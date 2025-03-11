@@ -355,6 +355,7 @@
 "Assets/Scripts/DiceRoll.cs"
 "Assets/Scripts/FollowThePath.cs"
 "Assets/Scripts/GameControl.cs"
+"Assets/Scripts/GameController.cs"
 "Assets/Scripts/MonopolyBoardClass.cs"
 "Assets/Scripts/Movement.cs"
 -langversion:9.0
