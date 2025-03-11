@@ -1,8 +1,39 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class Movement : MonoBehaviour
 {
+    public Transform[] waypoints; // Assign in Inspector
+    public float moveSpeed = 5f;
+    
+    private int currentPosition = 0;
+    
+    public void RollDice()
+    {
+        int diceRoll = Random.Range(1, 7); // Roll a six-sided die
+        StartCoroutine(MovePlayer(diceRoll));
+    }
+
+    private IEnumerator MovePlayer(int steps)
+    {
+        for (int i = 0; i < steps; i++)
+        {
+            currentPosition = (currentPosition + 1) % waypoints.Length; // Loop back if needed
+            Vector3 targetPosition = waypoints[currentPosition].position;
+
+            // Move smoothly to next waypoint
+            while (Vector3.Distance(transform.position, targetPosition) > 0.1f)
+            {
+                transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+                yield return null;
+            }
+
+            yield return new WaitForSeconds(0.2f); // Pause slightly between moves
+        }
+    }
+
+    /*
     public List<GameObject> waypoints;  // List of waypoints the player will move to
     public float speed = 2;  // Movement speed
     public int spacenum = 0;  // The current space number the player is on
@@ -20,7 +51,7 @@ public class Movement : MonoBehaviour
         dice = FindObjectOfType<DiceRoll>();  // Find the DiceRoll component in the scene
         detector = FindObjectOfType<DiceFaceDetector>();  // Find the DiceFaceDetector component in the scene
     }
-    /*
+    
     private void Update()
     {
         // Only move the player when the dice has been rolled

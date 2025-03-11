@@ -1,55 +1,61 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 
-
-[RequireComponent(typeof(Rigidbody))]
 public class DiceRoll : MonoBehaviour
 {
-    Rigidbody body;
-    [SerializeField] private float maxRandomForceValue, startRollingForce;
+    public Sprite[] diceSides;
+    public SpriteRenderer rend; 
+    public bool coroutineAllowed = true;
 
-    public float forceX, forceY, forceZ;
-
-    public int diceFaceNum;
-
-    private void Awake()
+    public void Start()
     {
-        Initalise();
+        diceSides = Resources.LoadAll<Sprite>("DiceSides/");
+        Debug.Log("Loaded diceSides count: " + diceSides.Length);
 
-    }
+        rend.sprite = diceSides[5]; 
 
-    private void Update()
-    {
-        if (body != null)
+        if (rend.sprite == null)
         {
-            if (Input.GetKeyDown(KeyCode.Space)) //trigger the dice roll
-            {
-                Debug.Log("Roll");
-                RollDice();
-            }
+            Debug.LogError("Sprite is NULL!", this);
+        }
+        else
+        {
+            Debug.Log("Sprite is still there!");
         }
     }
 
-    private void RollDice()
+    public void Update()
     {
-        body.isKinematic = false;
-
-        forceX = UnityEngine.Random.Range(0, maxRandomForceValue);
-        forceY = UnityEngine.Random.Range(0, maxRandomForceValue);
-        forceZ = UnityEngine.Random.Range(0, maxRandomForceValue);
-
-        body.AddForce(Vector3.up * startRollingForce);
-        body.AddTorque(forceX, forceY, forceZ);
-        
+        if (Input.GetMouseButtonDown(0) && !GameControl.gameOver && coroutineAllowed)
+        {
+            StartCoroutine("RollTheDice"); 
+        }
     }
 
-    private void Initalise()
+    public IEnumerator RollTheDice()
     {
-        body = GetComponent<Rigidbody>();
-        body.isKinematic = true;
-        transform.rotation = new Quaternion(UnityEngine.Random.Range(0, 360), UnityEngine.Random.Range(0, 306), UnityEngine.Random.Range(0, 360), 0);
+        coroutineAllowed = false;
+        int randomDiceSide = 0;
+
+        // Simulate rolling the dice with multiple values
+        for (int i = 0; i <= 20; i++)
+        {
+            randomDiceSide = Random.Range(0, 6);
+            rend.sprite = diceSides[randomDiceSide];  // Update the dice sprite
+            yield return new WaitForSeconds(0.05f);  // Wait for a small amount of time before the next update
+        }
+
+        // After the rolling effect, set the dice side thrown
+        GameControl.diceSideThrown = randomDiceSide + 1;  // Add 1 since dice sides are 1-6, not 0-5
+        Debug.Log("Side:" + GameControl.diceSideThrown);
+
+        // Trigger player movement based on the dice roll
+        GameControl.MovePlayer(); 
+
+        coroutineAllowed = true;  // Allow the coroutine to be triggered again
     }
+
+
+
 }
