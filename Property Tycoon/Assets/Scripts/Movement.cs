@@ -4,88 +4,111 @@ using UnityEngine;
 
 public class Movement : MonoBehaviour
 {
-    public List<GameObject> waypoints;
-    public float speed = 2f;
-    public int spacenum = 0;
-    private bool isMoving = false;
-    private bool turnComplete = false;  // Flag to indicate if the player's turn is complete
-    private int targetWaypointIndex = 0;
-    private int diceResult;
-    private bool p1turn = true;  // To check whose turn it is
-    private DiceFaceDetector detector;
-    private DiceRoll dice;
-    private DiceRoll dice2;
+    public Transform[] waypoints; // Assign in Inspector
+    public float moveSpeed = 5f;
     
-    public GameObject Player1, Player2, Player3, Player4, Player5;
+    private int currentPosition = 0;
+    
+    public void RollDice()
+    {
+        int diceRoll = Random.Range(1, 7); // Roll a six-sided die
+        StartCoroutine(MovePlayer(diceRoll));
+    }
+
+    private IEnumerator MovePlayer(int steps)
+    {
+        for (int i = 0; i < steps; i++)
+        {
+            currentPosition = (currentPosition + 1) % waypoints.Length; // Loop back if needed
+            Vector3 targetPosition = waypoints[currentPosition].position;
+
+            // Move smoothly to next waypoint
+            while (Vector3.Distance(transform.position, targetPosition) > 0.1f)
+            {
+                transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+                yield return null;
+            }
+
+            yield return new WaitForSeconds(0.2f); // Pause slightly between moves
+        }
+    }
+
+    /*
+    public List<GameObject> waypoints;  // List of waypoints the player will move to
+    public float speed = 2;  // Movement speed
+    public int spacenum = 0;  // The current space number the player is on
+    private bool p1turn = true;  // Check if it's Player 1's turn
+
+    public GameObject Player;  // Reference to the player object
+
+    DiceFaceDetector detector;
+    DiceRoll dice;
 
     private void Start()
     {
-        Player1.transform.position = waypoints[0].transform.position;
-        Player2.transform.position = waypoints[0].transform.position;
-        Player3.transform.position = waypoints[0].transform.position;
-        Player4.transform.position = waypoints[0].transform.position;
-        Player5.transform.position = waypoints[0].transform.position;
-        
-        dice = GameObject.Find("Dice1").GetComponent<DiceRoll>();
-        dice2 = GameObject.Find("Dice2").GetComponent<DiceRoll>();
-        detector = FindObjectOfType<DiceFaceDetector>();
+        // Set the starting position of the player
+        Player.transform.position = new Vector3(-4.45f, 0.35f, 4.34f);
+        dice = FindObjectOfType<DiceRoll>();  // Find the DiceRoll component in the scene
+        detector = FindObjectOfType<DiceFaceDetector>();  // Find the DiceFaceDetector component in the scene
     }
-
+    
     private void Update()
     {
-        // Player turn logic
-        if (p1turn && (dice != null && dice.rollTaken || dice2 != null && dice2.rollTaken))
+        // Only move the player when the dice has been rolled
+        if (dice != null && dice.rolltaken)
         {
-            if (dice.GetComponent<Rigidbody>().velocity.magnitude < 0.1f || dice2.GetComponent<Rigidbody>().velocity.magnitude < 0.1f)
+            // Check if the dice has stopped moving
+            if (dice.GetComponent<Rigidbody>().velocity.magnitude < 0.1f)
             {
                 Debug.Log("Dice has stopped moving");
-                if (detector.faceNum > 0 && detector.faceNumDice2 > 0)
+
+                // Ensure faceNum has been set and is not zero before moving player
+                if (detector.faceNum > 0)
                 {
-                    diceResult = detector.faceNum + detector.faceNumDice2;
-                    spacenum += diceResult;
-                    spacenum = Mathf.Clamp(spacenum, 0, waypoints.Count - 1);
-                    Debug.Log("Player 1 will move " + diceResult + " spaces. New spacenum: " + spacenum);
-                    StartCoroutine(MovePlayerThroughWaypoints(Player1));
-                    dice.rollTaken = false;
-                    dice2.rollTaken = false;
+                    PlayerMove(); // Move the player
+                    dice.rolltaken = false; // Reset rolltaken flag after moving player
+                }
+                else
+                {
+                    Debug.Log("Waiting for dice to stop and detect faceNum...");
                 }
             }
         }
     }
 
-    private IEnumerator MovePlayerThroughWaypoints(GameObject Player)
+    private void PlayerMove()
     {
-        for (int i = 0; i < spacenum; i++)
+        if (p1turn == true)
         {
-            targetWaypointIndex = i;
-            Vector3 targetPosition = waypoints[targetWaypointIndex].transform.position;
-
-            while (Vector3.Distance(Player.transform.position, targetPosition) > 0.1f)
+            if (detector.faceNum > 0) // Only move if a valid dice face number was detected
             {
-                Player.transform.position = Vector3.MoveTowards(Player.transform.position, targetPosition, speed * Time.deltaTime);
-                yield return null;
+                spacenum += detector.faceNum; // Add the dice face number to spacenum
+
+                // Ensure spacenum is never negative using Mathf.Max to clamp it to 0
+                spacenum = Mathf.Max(spacenum, 0);
+
+                //count the spaces as it moves
+                for (int i = 0; i < spacenum; i++)
+                {
+                    // Ensure spacenum is within the bounds of the waypoints list
+                    if (spacenum >= waypoints.Count)
+                    {
+                        // If spacenum exceeds waypoints.Count, reset to 0 (or any other value you want)
+                        spacenum %= waypoints.Count;  // Wrap around to the beginning of the list
+                        Debug.Log("New lap! Spacenum wrapped around to: " + spacenum);
+                    }
+
+                    // Get the position of the target waypoint
+                    Vector3 targetPosition = waypoints[i].transform.position;
+
+                    // Move the player towards the target waypoint
+                    Player.transform.position = new Vector3(targetPosition.x, Player.transform.position.y, targetPosition.z);
+               
+
+                    Debug.Log("Player moved to space: " + spacenum + " at position: " + targetPosition);
+                }
+               
             }
-
-            yield return new WaitForSeconds(0.5f);
         }
-
-        isMoving = false;
-        turnComplete = true;  // Mark the turn as complete
-        Debug.Log("Player reached target waypoint.");
-        IsTurnComplete();
-    }
-
-    public bool IsTurnComplete()
-    {   if (turnComplete ==  true)
-        {
-            Debug.Log("Movement Update: Turn Complete");
-            return turnComplete;
-        }
-        return turnComplete;
-    }
-
-    public void ResetTurn()
-    {
-        turnComplete = false;  // Reset the turn completion flag for the next player
-    }
+    }*/
 }

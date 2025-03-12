@@ -1,97 +1,61 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody))]
 public class DiceRoll : MonoBehaviour
 {
-    Rigidbody body;
-    [SerializeField] private float maxRandomForceValue, startRollingForce;
-    
-    public float forceX, forceY, forceZ;
-    public bool rollTaken = false;
-    
-    public int diceFaceNum;
-    private Renderer diceRenderer;  // Reference to the Renderer component
+    public Sprite[] diceSides;
+    public SpriteRenderer rend; 
+    public bool coroutineAllowed = true;
 
-    private void Awake()
+    public void Start()
     {
-        Initalise();
-    }
+        diceSides = Resources.LoadAll<Sprite>("DiceSides/");
+        Debug.Log("Loaded diceSides count: " + diceSides.Length);
 
-    private void Update()
-    {
-        // Detect spacebar press to trigger the dice roll
-        if (Input.GetKeyDown(KeyCode.Space) && !rollTaken)
+        rend.sprite = diceSides[5]; 
+
+        if (rend.sprite == null)
         {
-            Debug.Log("Roll");
-            ResetDice(); // Reset dice state for the new roll
-            ShowDice();
-            RollDice();
+            Debug.LogError("Sprite is NULL!", this);
+        }
+        else
+        {
+            Debug.Log("Sprite is still there!");
         }
     }
 
-    // This function is called to make the dice roll
-    public void RollDice()
+    public void Update()
     {
-        body.isKinematic = false;
-        
-        forceX = UnityEngine.Random.Range(0, maxRandomForceValue);
-        forceY = UnityEngine.Random.Range(0, maxRandomForceValue);
-        forceZ = UnityEngine.Random.Range(0, maxRandomForceValue);
-        
-        body.AddForce(Vector3.up * startRollingForce);
-        body.AddTorque(forceX, forceY, forceZ);
-        rollTaken = true;
-        
-        // Start the coroutine to hide the dice after 5 seconds
-        StartCoroutine(HideDiceAfterDelay(5f)); 
+        if (Input.GetMouseButtonDown(0) && !GameControl.gameOver && coroutineAllowed)
+        {
+            StartCoroutine("RollTheDice"); 
+        }
     }
 
-    // Coroutine to hide the dice after a delay
-    private IEnumerator HideDiceAfterDelay(float delay)
+    public IEnumerator RollTheDice()
     {
-        // Wait for the specified delay time
-        yield return new WaitForSeconds(delay);
-        
-        // Hide the dice after the delay
-        HideDice();
-        
-        rollTaken = false; // Reset rollTaken to allow the next roll
-        Debug.Log("Dice hidden after turn.");
+        coroutineAllowed = false;
+        int randomDiceSide = 0;
+
+        // Simulate rolling the dice with multiple values
+        for (int i = 0; i <= 20; i++)
+        {
+            randomDiceSide = Random.Range(0, 6);
+            rend.sprite = diceSides[randomDiceSide];  // Update the dice sprite
+            yield return new WaitForSeconds(0.05f);  // Wait for a small amount of time before the next update
+        }
+
+        // After the rolling effect, set the dice side thrown
+        GameControl.diceSideThrown = randomDiceSide + 1;  // Add 1 since dice sides are 1-6, not 0-5
+        Debug.Log("Side:" + GameControl.diceSideThrown);
+
+        // Trigger player movement based on the dice roll
+        GameControl.MovePlayer(); 
+
+        coroutineAllowed = true;  // Allow the coroutine to be triggered again
     }
 
-    private void ShowDice()
-    {
-        // Make the dice visible when the spacebar is pressed
-        diceRenderer.enabled = true;
-    }
 
-    private void HideDice()
-    {
-        // Hide the dice after the turn is finished
-        diceRenderer.enabled = false;
-    }
 
-    private void Initalise()
-    {
-        body = GetComponent<Rigidbody>();
-        body.isKinematic = true;
-
-        diceRenderer = GetComponent<Renderer>();  // Get the Renderer component to control visibility
-        diceRenderer.enabled = false;  // Initially hide the dice
-        transform.rotation = new Quaternion(UnityEngine.Random.Range(0, 360), UnityEngine.Random.Range(0, 306), UnityEngine.Random.Range(0, 360), 0);
-    }
-
-    // Function to reset the dice's physics and state for the new roll
-    private void ResetDice()
-    {
-        // Reset Rigidbody to ensure no residual velocity or angular velocity from the previous roll
-        body.velocity = Vector3.zero;  // Reset linear velocity
-        body.angularVelocity = Vector3.zero;  // Reset angular velocity
-
-        // Reset rotation to avoid retaining the previous roll's orientation
-        transform.position = new Vector3(0f,1f,0f);
-        // Reset the dice face number (if you have a way to track the result)
-        diceFaceNum = 0;  // Reset the dice face number to an initial state
-    }
 }
