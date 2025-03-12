@@ -358,6 +358,7 @@
 "Assets/Scripts/GameController.cs"
 "Assets/Scripts/MonopolyBoardClass.cs"
 "Assets/Scripts/Movement.cs"
+"Assets/Scripts/test.cs"
 -langversion:9.0
 /deterministic
 /optimize+
