@@ -9,6 +9,8 @@ public class Dice : MonoBehaviour
     public Sprite[] dice1Faces; //assign dice faces in correct order i.e. sideOne, sideTwo etc...
     public Sprite[] dice2Faces; //assign dice faces in correct order i.e. sideOne, sideTwo etc...
 
+    private int diceSide1;
+    private int diceSide2; 
 
     public FollowBoardPath boardPath; 
 
@@ -17,15 +19,21 @@ public class Dice : MonoBehaviour
         int randomNumber1 = UnityEngine.Random.Range(0, 6);
         int randomNumber2 = UnityEngine.Random.Range(0, 6);
 
-        int diceSide1 = randomNumber1 + 1; 
-        int diceSide2 = randomNumber2 + 1; 
+        diceSide1 = randomNumber1 + 1; 
+        diceSide2 = randomNumber2 + 1; 
 
 
         dice1Renderer.sprite = dice1Faces[randomNumber1]; 
         dice2Renderer.sprite = dice1Faces[randomNumber2]; 
 
+        StartCoroutine(DelayedMove(1.5f)); 
+
+    }
+
+    IEnumerator DelayedMove(float seconds)
+    {
+        yield return new WaitForSeconds(seconds); // Wait before moving
 
         boardPath.MovePlayer(diceSide1 + diceSide2); 
-
     }
 }

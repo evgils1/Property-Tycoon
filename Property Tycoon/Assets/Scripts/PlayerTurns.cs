@@ -5,10 +5,11 @@ using UnityEngine;
 
 public class PlayerTurns : MonoBehaviour
 {
-    public GameObject playerOne; 
-    public GameObject playerTwo; 
-    public GameObject playerThree; 
-    public GameObject playerFour; 
-    public GameObject playerFive; 
-    public TextMeshProUGUI playerTurnText; 
+    public GameObject[] players; //always assign like playerOne, playerTwo, playerThree, playerFour, playerFive
+    public TextMeshProUGUI playerTurnText;
+
+    void Start()
+    {
+        playerTurnText.text = "Player One Turn"; 
+    }
 }
