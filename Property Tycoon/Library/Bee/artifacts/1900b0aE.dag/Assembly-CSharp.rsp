@@ -355,6 +355,7 @@
 "Assets/Scripts/Dice.cs"
 "Assets/Scripts/FollowBoardPath.cs"
 "Assets/Scripts/MonopolyBoardClass.cs"
+"Assets/Scripts/PlayerTurns.cs"
 "Assets/Scripts/test.cs"
 -langversion:9.0
 /deterministic
