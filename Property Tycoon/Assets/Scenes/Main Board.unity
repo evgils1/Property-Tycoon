@@ -1090,7 +1090,7 @@ MonoBehaviour:
   - {fileID: 171390009}
   - {fileID: 387314686}
   playerTurns: {fileID: 1561623548}
-  playerOnePos: 0
+  playerPositions: 0000000000000000000000000000000000000000
 --- !u!212 &502969589
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1262,7 +1262,7 @@ MonoBehaviour:
   - {fileID: 171390009}
   - {fileID: 387314686}
   playerTurns: {fileID: 1561623548}
-  playerOnePos: 0
+  playerPositions: 0000000000000000000000000000000000000000
 --- !u!212 &638843700
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1403,7 +1403,7 @@ MonoBehaviour:
   - {fileID: 171390009}
   - {fileID: 387314686}
   playerTurns: {fileID: 1561623548}
-  playerOnePos: 0
+  playerPositions: 0000000000000000000000000000000000000000
 --- !u!212 &647501551
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1699,7 +1699,7 @@ MonoBehaviour:
   - {fileID: 171390009}
   - {fileID: 387314686}
   playerTurns: {fileID: 1561623548}
-  playerOnePos: 0
+  playerPositions: 0000000000000000000000000000000000000000
 --- !u!212 &703081264
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2031,8 +2031,8 @@ MonoBehaviour:
   - {fileID: 1636569216}
   - {fileID: 171390009}
   - {fileID: 387314686}
-  playerTurns: {fileID: 0}
-  playerOnePos: 0
+  playerTurns: {fileID: 1561623548}
+  playerPositions: 0000000000000000000000000000000000000000
 --- !u!1 &829997794
 GameObject:
   m_ObjectHideFlags: 0
@@ -2490,7 +2490,7 @@ MonoBehaviour:
   - {fileID: 171390009}
   - {fileID: 387314686}
   playerTurns: {fileID: 1561623548}
-  playerOnePos: 0
+  playerPositions: 0000000000000000000000000000000000000000
 --- !u!4 &1284521288
 Transform:
   m_ObjectHideFlags: 0
