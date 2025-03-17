@@ -13,6 +13,7 @@ public class Dice : MonoBehaviour
     private int diceSide2; 
 
     public FollowBoardPath boardPath; 
+    public PlayerTurns playerTurns; 
 
     public void buttonPress()
     {
@@ -34,6 +35,20 @@ public class Dice : MonoBehaviour
     {
         yield return new WaitForSeconds(seconds); // Wait before moving
 
-        boardPath.MovePlayer(diceSide1 + diceSide2); 
+        if(playerTurns.playersArrayPosition == 4)
+        {
+            boardPath.MovePlayer(diceSide1 + diceSide2, playerTurns.players[playerTurns.playersArrayPosition]); 
+            playerTurns.playersArrayPosition = 0; 
+            playerTurns.displayPlayerTurn(); 
+        }
+
+        else
+        {
+            boardPath.MovePlayer(diceSide1 + diceSide2, playerTurns.players[playerTurns.playersArrayPosition]); 
+            playerTurns.playersArrayPosition += 1; 
+            playerTurns.displayPlayerTurn();      
+        }
+
+        
     }
 }
