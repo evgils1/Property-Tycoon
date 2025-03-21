@@ -356,6 +356,7 @@
 "Assets/Scripts/MonopolyBoardClass.cs"
 "Assets/Scripts/PlayerTurns.cs"
 "Assets/Scripts/test.cs"
+"Assets/Test.cs"
 -langversion:9.0
 /deterministic
 /optimize+
