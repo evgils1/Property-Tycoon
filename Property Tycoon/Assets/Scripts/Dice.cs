@@ -15,6 +15,7 @@ public class Dice : MonoBehaviour
     public FollowBoardPath boardPath; 
     public PlayerTurns playerTurns; 
 
+    //generate random dice number 
     public void buttonPress()
     {
         int randomNumber1 = UnityEngine.Random.Range(0, 6);
@@ -31,6 +32,7 @@ public class Dice : MonoBehaviour
 
     }
 
+    //move player after slight delay
     IEnumerator DelayedMove(float seconds)
     {
         yield return new WaitForSeconds(seconds); // Wait before moving

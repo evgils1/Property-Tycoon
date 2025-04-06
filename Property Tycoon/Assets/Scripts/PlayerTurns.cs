@@ -15,6 +15,7 @@ public class PlayerTurns : MonoBehaviour
         playerTurnText.text = "Player One Turn"; 
     }
 
+    //gives turn to next player after dice is rolled 
     public void displayPlayerTurn()
     {
         switch (playersArrayPosition)

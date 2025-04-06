@@ -40,9 +40,10 @@ public class MonopolyBoardClass : MonoBehaviour
     void Start()
     {
         ReadCSV(); 
-         Debug.Log("First Space Property: " + mySpaceList.space[0].property);
+        Debug.Log("First Space Property: " + mySpaceList.space[0].property);
     }
 
+    //reading csv file and displaying 
     void ReadCSV()
     {
         string[] data = textAssetData.text.Split(new string[] {",", "\n"}, StringSplitOptions.None);
