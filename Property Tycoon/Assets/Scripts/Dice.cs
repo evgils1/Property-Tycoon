@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using JetBrains.Annotations;
 using UnityEngine;
 
 public class Dice : MonoBehaviour
@@ -12,8 +11,7 @@ public class Dice : MonoBehaviour
 
     private int diceSide1;
     private int diceSide2;
-
-    public int diceResult; //used in boardmanaging
+    public int diceResult;
 
     public FollowBoardPath boardPath; 
     public PlayerTurns playerTurns; 
@@ -25,9 +23,8 @@ public class Dice : MonoBehaviour
         int randomNumber2 = UnityEngine.Random.Range(0, 6);
 
         diceSide1 = randomNumber1 + 1; 
-        diceSide2 = randomNumber2 + 1; 
-
-        int diceResult = diceSide1 + diceSide2;
+        diceSide2 = randomNumber2 + 1;
+        diceResult = diceSide1 + diceSide2;
 
         dice1Renderer.sprite = dice1Faces[randomNumber1]; 
         dice2Renderer.sprite = dice1Faces[randomNumber2]; 

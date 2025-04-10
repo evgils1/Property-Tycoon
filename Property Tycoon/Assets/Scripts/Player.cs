@@ -2,16 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using JetBrains.Annotations;
 using TMPro;
-using UnityEditor.Build.Content;
 using UnityEngine;
 
 public class Player : MonoBehaviour
 {
     public GameObject[] Players;
     public TextMeshProUGUI PlayerBalance;
-
-    public bool isBankrupt { get; private set; } = false;
-
 
     private void Start() ///game setup
     {
@@ -42,16 +38,6 @@ public class Player : MonoBehaviour
             int balance = BankManager.instance.GetBalance(this);
             PlayerBalance.text = $"Balance: ${balance}";
         }
-    }
-
-    public void DeclareBankruptcy() //Method to allow players to declare bankruptcy once needed
-    {
-        isBankrupt = true;
-        Debug.Log("player has gone bankrupt!");
-
-        //Transfer properties back to the bank
-
-
     }
 
 }

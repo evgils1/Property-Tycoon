@@ -64,13 +64,18 @@
     <Compile Include="Assets\Scripts\PlayerTurns.cs" />
     <Compile Include="Assets\Scripts\FollowBoardPath.cs" />
     <Compile Include="Assets\Scripts\dropdowns.cs" />
+    <Compile Include="Assets\Scripts\ForwardButtons.cs" />
     <Compile Include="Assets\Scripts\Player.cs" />
+    <Compile Include="Assets\Scripts\CharacterButton.cs" />
     <Compile Include="Assets\Scripts\Dice.cs" />
     <Compile Include="Assets\Scripts\MonopolyBoardClass.cs" />
+    <Compile Include="Assets\Scripts\DifficultyButton.cs" />
     <Compile Include="Assets\Scripts\BankManager.cs" />
     <Compile Include="Assets\Scripts\Cards.cs" />
     <Compile Include="Assets\Scripts\BoardManager.cs" />
     <Compile Include="Assets\Scripts\BoardSpace.cs" />
+    <Compile Include="Assets\Scripts\BackButton.cs" />
+    <Compile Include="Assets\Scripts\AgentsButton.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
