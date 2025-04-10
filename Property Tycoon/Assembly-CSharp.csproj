@@ -67,6 +67,7 @@
     <Compile Include="Assets\Scripts\ForwardButtons.cs" />
     <Compile Include="Assets\Scripts\Player.cs" />
     <Compile Include="Assets\Scripts\CharacterButton.cs" />
+    <Compile Include="Assets\Scripts\PlayerBalanceUI.cs" />
     <Compile Include="Assets\Scripts\Dice.cs" />
     <Compile Include="Assets\Scripts\MonopolyBoardClass.cs" />
     <Compile Include="Assets\Scripts\DifficultyButton.cs" />

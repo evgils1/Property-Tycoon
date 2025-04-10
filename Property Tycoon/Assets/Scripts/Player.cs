@@ -8,6 +8,7 @@ public class Player : MonoBehaviour
 {
     public GameObject[] Players;
     public TextMeshProUGUI PlayerBalance;
+    BoardSpace Space;
 
     private void Start() ///game setup
     {
@@ -21,9 +22,16 @@ public class Player : MonoBehaviour
 
     public void BuyProperty(int cost)
     {
+        if(!Space.canBeBought || Space.Owner != null)
+        {
+            Debug.Log("Can't be bought");
+            return;
+        }
         if (BankManager.instance.TransferFromPlayer(this, cost))
         {
-            //where buying properties will happen
+            Space.Owner = this;
+            Debug.Log($"{gameObject.name} bought {Space.propName} for ${Space.cost}.");
+
         }
         else
         {
@@ -31,13 +39,22 @@ public class Player : MonoBehaviour
         }
     }
 
+    public void SellProperty(int cost) //Sell property back to bank when too low on funds
+    {
+        if(Space.Owner == this && BankManager.instance.TransferToPlayer(this, cost))
+        {
+            Space.Owner = null;
+            Debug.Log($"{gameObject.name} sold {Space.propName} for ${Space.cost}.");
+        }
+        else
+        {
+            Debug.Log("This player does not own the property");
+        }
+    }
+
     public void Update()
     {
-        if (Players != null  && BankManager.instance != null)
-        {
-            int balance = BankManager.instance.GetBalance(this);
-            PlayerBalance.text = $"Balance: ${balance}";
-        }
+        
     }
 
 }
