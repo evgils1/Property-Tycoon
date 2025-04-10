@@ -19,6 +19,7 @@ public class Dice : MonoBehaviour
     //generate random dice number 
     public void buttonPress()
     {
+        
         int randomNumber1 = UnityEngine.Random.Range(0, 6);
         int randomNumber2 = UnityEngine.Random.Range(0, 6);
 
