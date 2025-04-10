@@ -33,7 +33,7 @@ public class BankManager : MonoBehaviour
         if (TotalMoney >= amount)
         {
             playerBalances[player] += amount;
-            TotalMoney += amount;
+            TotalMoney -= amount;
             return true;
         }
         return false;
@@ -43,7 +43,7 @@ public class BankManager : MonoBehaviour
     {
         if (TotalMoney >= amount)
         {
-            playerBalances[player] += amount;
+            playerBalances[player] -= amount;
             TotalMoney += amount;
             return true;
         }

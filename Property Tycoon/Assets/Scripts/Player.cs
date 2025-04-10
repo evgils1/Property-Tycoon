@@ -8,6 +8,8 @@ public class Player : MonoBehaviour
 {
     public GameObject[] Players;
     public TextMeshProUGUI PlayerBalance;
+    BoardSpace Space;
+    public bool isBankrupt = false;
 
     private void Start() ///game setup
     {
@@ -21,9 +23,16 @@ public class Player : MonoBehaviour
 
     public void BuyProperty(int cost)
     {
+        if(!Space.canBeBought || Space.Owner != null)
+        {
+            Debug.Log("Can't be bought");
+            return;
+        }
         if (BankManager.instance.TransferFromPlayer(this, cost))
         {
-            //where buying properties will happen
+            Space.Owner = this;
+            Debug.Log($"{gameObject.name} bought {Space.propName} for ${Space.cost}.");
+
         }
         else
         {
@@ -31,13 +40,29 @@ public class Player : MonoBehaviour
         }
     }
 
-    public void Update()
+    public void SellProperty(int cost) //Sell property back to bank when too low on funds
     {
-        if (Players != null  && BankManager.instance != null)
+        if (Space.Owner == this && BankManager.instance.TransferToPlayer(this, cost))
         {
-            int balance = BankManager.instance.GetBalance(this);
-            PlayerBalance.text = $"Balance: ${balance}";
+            Space.Owner = null;
+            Debug.Log($"{gameObject.name} sold {Space.propName} for ${Space.cost}.");
+        }
+        else
+        {
+            Debug.Log("This player does not own the property");
         }
     }
+
+    public void DeclareBankruptcy() //Method to allow players to declare bankruptcy once needed
+    {
+        isBankrupt = true;
+        Debug.Log("player has gone bankrupt!");
+
+        //Transfer properties back to the bank
+
+
+    }
+
+
 
 }

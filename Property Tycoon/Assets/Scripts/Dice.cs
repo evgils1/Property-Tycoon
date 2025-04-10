@@ -10,7 +10,8 @@ public class Dice : MonoBehaviour
     public Sprite[] dice2Faces; //assign dice faces in correct order i.e. sideOne, sideTwo etc...
 
     private int diceSide1;
-    private int diceSide2; 
+    private int diceSide2;
+    public int diceResult;
 
     public FollowBoardPath boardPath; 
     public PlayerTurns playerTurns; 
@@ -18,12 +19,13 @@ public class Dice : MonoBehaviour
     //generate random dice number 
     public void buttonPress()
     {
+        
         int randomNumber1 = UnityEngine.Random.Range(0, 6);
         int randomNumber2 = UnityEngine.Random.Range(0, 6);
 
         diceSide1 = randomNumber1 + 1; 
-        diceSide2 = randomNumber2 + 1; 
-
+        diceSide2 = randomNumber2 + 1;
+        diceResult = diceSide1 + diceSide2;
 
         dice1Renderer.sprite = dice1Faces[randomNumber1]; 
         dice2Renderer.sprite = dice1Faces[randomNumber2]; 
