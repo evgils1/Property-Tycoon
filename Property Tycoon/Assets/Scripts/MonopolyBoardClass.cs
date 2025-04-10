@@ -73,5 +73,10 @@ public class MonopolyBoardClass : MonoBehaviour
         }
     }
 
+    public BoardSpace[] GetBoardSpaces()
+    {
+        return mySpaceList.space;
+    }
+
 
 }

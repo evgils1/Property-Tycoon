@@ -58,19 +58,4 @@ public class Cards : MonoBehaviour
 
     }
 
-    /*private string[] words = {"apple", "banana", "cherry", "grape", "orange", "kiwi"};
-
-    void Start()
-    {
-        string temp = words[0]; 
-
-        for(int i =0;i<words.Length-1;i++)
-        {
-            words[i] = words[i+1]; 
-        }
-
-        words[words.Length-1] = temp; 
-
-        Debug.Log(string.Join(", ", words));
-    }*/
 }
