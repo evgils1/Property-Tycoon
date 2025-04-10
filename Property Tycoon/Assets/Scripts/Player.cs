@@ -10,10 +10,17 @@ public class Player : MonoBehaviour
     public TextMeshProUGUI PlayerBalance;
     BoardSpace Space;
     public bool isBankrupt = false;
+    private int currentPlayerIndex = 0;
+    public GameObject[] playerMarkers;
 
     private void Start() ///game setup
     {
         BankManager.instance.RegisterPlayer(this);
+
+        foreach (GameObject marker in playerMarkers)
+        {
+            marker.SetActive(false);
+        }
     }
 
     public void PassGo() //200 cash when player passes go
@@ -32,12 +39,19 @@ public class Player : MonoBehaviour
         {
             Space.Owner = this;
             Debug.Log($"{gameObject.name} bought {Space.propName} for ${Space.cost}.");
+            EnablePlayerMarker(Space.position);
 
         }
         else
         {
             Debug.Log("You do not have enough funds for this property.");
         }
+    }
+
+    public void EnablePlayerMarker(int propertyPosition)
+    {
+        GameObject correspondingMarker = playerMarkers[propertyPosition];
+        correspondingMarker.SetActive(true);
     }
 
     public void SellProperty(int cost) //Sell property back to bank when too low on funds

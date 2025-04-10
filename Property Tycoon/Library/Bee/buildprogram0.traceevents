@@ -1,6 +1,7 @@
 { "pid": 35942, "tid": -1, "ph": "M", "name": "process_name", "args": { "name": "netcorerun.dll" } },
 { "pid": 35942, "tid": -1, "ph": "M", "name": "process_sort_index", "args": { "sort_index": "-1" } },
 { "pid": 35942, "tid": 1, "ph": "M", "name": "thread_name", "args": { "name": "" } },
+<<<<<<< Updated upstream
 <<<<<<< HEAD
 { "pid": 35942, "tid": 1, "ts": 1744318652835037, "dur": 215433, "ph": "X", "name": "BuildProgram", "args": {} },
 { "pid": 35942, "tid": 1, "ts": 1744318652836470, "dur": 76598, "ph": "X", "name": "BuildProgramContextConstructor", "args": {} },
@@ -18,3 +19,12 @@
 { "pid": 35942, "tid": 1, "ts": 1744317642903666, "dur": 1366, "ph": "X", "name": "", "args": {} },
 { "pid": 35942, "tid": 1, "ts": 1744317642903211, "dur": 2052, "ph": "X", "name": "Write chrome-trace events", "args": {} },
 >>>>>>> 9bca440f6f3909dc1e5feab9ef9d14d6a71ec4d4
+=======
+{ "pid": 35942, "tid": 1, "ts": 1744322867779379, "dur": 204808, "ph": "X", "name": "BuildProgram", "args": {} },
+{ "pid": 35942, "tid": 1, "ts": 1744322867780467, "dur": 56425, "ph": "X", "name": "BuildProgramContextConstructor", "args": {} },
+{ "pid": 35942, "tid": 1, "ts": 1744322867952321, "dur": 4617, "ph": "X", "name": "OutputData.Write", "args": {} },
+{ "pid": 35942, "tid": 1, "ts": 1744322867956940, "dur": 27235, "ph": "X", "name": "Backend.Write", "args": {} },
+{ "pid": 35942, "tid": 1, "ts": 1744322867958418, "dur": 21363, "ph": "X", "name": "JsonToString", "args": {} },
+{ "pid": 35942, "tid": 1, "ts": 1744322867991657, "dur": 1388, "ph": "X", "name": "", "args": {} },
+{ "pid": 35942, "tid": 1, "ts": 1744322867991162, "dur": 2147, "ph": "X", "name": "Write chrome-trace events", "args": {} },
+>>>>>>> Stashed changes

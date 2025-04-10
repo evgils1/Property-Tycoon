@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+<<<<<<< Updated upstream
     public static GameManager Instance;
 
     public static bool buttonClicked = false;
@@ -19,5 +20,17 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject); // prevent duplicates
         }
+=======
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+>>>>>>> Stashed changes
     }
 }
