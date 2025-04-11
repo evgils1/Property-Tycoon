@@ -61,11 +61,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\ButtonCode.cs" />
+    <Compile Include="Assets\Scripts\PropertyPopupManager.cs" />
     <Compile Include="Assets\Scripts\PlayerTurns.cs" />
     <Compile Include="Assets\Scripts\FollowBoardPath.cs" />
     <Compile Include="Assets\Scripts\dropdowns.cs" />
     <Compile Include="Assets\Scripts\ForwardButtons.cs" />
     <Compile Include="Assets\Scripts\Player.cs" />
+    <Compile Include="Assets\Scripts\GameManager.cs" />
     <Compile Include="Assets\Scripts\CharacterButton.cs" />
     <Compile Include="Assets\Scripts\PlayerBalanceUI.cs" />
     <Compile Include="Assets\Scripts\Dice.cs" />
