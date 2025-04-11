@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
 
     // Text assets for each player's position
     public TextAsset[] playerPositionFiles;
+    internal static bool buttonClicked;
 
     private void Awake()
     {

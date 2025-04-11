@@ -13,7 +13,7 @@ public class Player : MonoBehaviour
     private int currentPlayerIndex = 0;
     public GameObject[] playerMarkers;
 
-    public GameObject[] playerMarkers;
+  
  
 
     public int currentPosition;

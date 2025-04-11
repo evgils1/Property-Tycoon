@@ -10,12 +10,12 @@ public class ButtonCode : MonoBehaviour
 
     void Start()
     {
-        FollowBoardPath.backButtonClicked = true; 
+        //FollowBoardPath.backButtonClicked = true; 
     }
 
     public void BackToBoardButton()
     {
-        Debug.Log("Back button clicked from button code: " + FollowBoardPath.backButtonClicked); 
+       // Debug.Log("Back button clicked from button code: " + FollowBoardPath.backButtonClicked); 
         
         SceneManager.LoadScene("Main Board"); 
     }
