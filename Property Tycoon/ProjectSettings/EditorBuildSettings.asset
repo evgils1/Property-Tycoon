@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/AgentsMenu.unity
     guid: c16808aa3272745f2a699fa008807df6
   - enabled: 1
-    path: Assets/AIDifficultyMenu.unity
+    path: Assets/Scenes/AIDifficultyMenu.unity
     guid: 3d73055465feb431f9898a98db8dfb4d
   - enabled: 1
     path: Assets/Scenes/ChooseCharacterMenu.unity

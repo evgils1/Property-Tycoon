@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Linq;
@@ -8,155 +7,104 @@ using System.Linq;
 public class FollowBoardPath : MonoBehaviour
 {
     public GameObject[] wayPoints;
-    public Cards cardsScript; 
-
-    public MonopolyBoardClass boardClass; 
-    public PlayerTurns playerTurns; 
+    public Cards cardsScript;
+    public MonopolyBoardClass boardClass;
+    public PlayerTurns playerTurns;
     [HideInInspector]
-    public int[] playerPositions = {0,0,0,0,0}; //playerOne = index 0, playerTwo = index 1 etc...
-
-    public ViewCardScript cardScript; 
-
-    public static string potOrOpportunity; 
-
-    public static int index; 
-
+    public int[] playerPositions = { 0, 0, 0, 0, 0 }; //playerOne = index 0, playerTwo = index 1 etc...
+    public ViewCardScript cardScript;
+    public static string potOrOpportunity;
+    public static int index;
     [HideInInspector]
-
-    public static string playerCardPos; 
-    
+    public static string playerCardPos;
     [HideInInspector]
-    public static string playerTag; 
-
-    public GameManager gameManager; 
-
+    public static string playerTag;
+    public GameManager gameManager;
 
     void Start()
     {
-        for(int i=0;i<5;i++)
+        // Initialize all players to start position
+        for (int i = 0; i < 5; i++)
         {
-            playerTurns.players[i].transform.position = wayPoints[0].transform.position; //initialize all players to start position
+            playerTurns.players[i].transform.position = wayPoints[0].transform.position;
         }
 
-        playerTag = this.tag; 
-
+        playerTag = this.tag;
         Debug.Log("wayPoints array length: " + wayPoints.Length);
-
     }
 
     void Update()
     {
-        if (GameManager.buttonClicked == true)
+        // Only allow movement when it's the current player's turn
+        if (GameManager.buttonClicked == true && playerTurns.IsCurrentPlayerTurn(playerTurns.playersArrayPosition))
         {
             gameObject.transform.position = wayPoints[playerPositions[playerTurns.playersArrayPosition]].transform.position;
+            GameManager.buttonClicked = false; // Reset button clicked state after movement
         }
-
-        else
-        {
-            GameManager.buttonClicked = false; 
-        }
-
-        
     }
-
 
     public void MovePlayer(int steps, GameObject thePlayer)
     {
-        //calculate if player has moved around board once so it restarts position 
-        if(playerPositions[playerTurns.playersArrayPosition] + steps > 41)
+        // If the player has moved beyond the board, wrap around and restart from the beginning
+        if (playerPositions[playerTurns.playersArrayPosition] + steps > 41)
         {
-            int difference = 41 - playerPositions[playerTurns.playersArrayPosition]; 
-            int stepsFromGo = steps - difference; 
+            int difference = 41 - playerPositions[playerTurns.playersArrayPosition];
+            int stepsFromGo = steps - difference;
             thePlayer.transform.position = wayPoints[stepsFromGo].transform.position;
-            playerPositions[playerTurns.playersArrayPosition] = stepsFromGo; 
+            playerPositions[playerTurns.playersArrayPosition] = stepsFromGo;
 
             index = FindBoardSpaceIndexByTag(playerCardPos);
-            Debug.Log("Index is: "+ index); 
+            Debug.Log("Index is: " + index);
 
-            ViewCardScript.cardIndex = index; 
+            ViewCardScript.cardIndex = index;
 
             string playerTag = thePlayer.tag;
             Debug.Log("Card pos of " + playerTag + ": " + playerCardPos);
 
-            if(playerCardPos != "opportunityKnocks" || playerCardPos != "potLuck")
-            {
-                DelayScene(); 
-            }
-
-            else
-            {
-                if(wayPoints[playerPositions[playerTurns.playersArrayPosition]].tag == "potLuck")
-                {
-                    Debug.Log("PotLuck"); 
-                    potOrOpportunity = "pot"; 
-                    DelayScene(); 
-                }
-
-                else if(wayPoints[playerPositions[playerTurns.playersArrayPosition]].tag == "opportunityKnocks")
-                {
-                    Debug.Log("OpportunityKnocks"); 
-                    potOrOpportunity = "opportunity"; 
-                    DelayScene(); 
-                }
-            }
-
-            //viewing card if land on pot luck or opportunity knocks 
-
-            /*if(wayPoints[playerPositions[playerTurns.playersArrayPosition]].tag == "potLuck")
-            {
-                Debug.Log("PotLuck"); 
-                writePotOrOpportunity("pot"); 
-                DelayScene(); 
-            }
-
-            else if(wayPoints[playerPositions[playerTurns.playersArrayPosition]].tag == "opportunityKnocks")
-            {
-                Debug.Log("OpportunityKnocks"); 
-                writePotOrOpportunity("opportunity"); 
-                DelayScene(); 
-            }*/
+            // Handle special board spaces like Opportunity Knocks or Potluck
+            HandleSpecialSpaces(thePlayer);
         }
-
-        //moves player around board like normal
+        // Normal move logic
         else
         {
-            playerPositions[playerTurns.playersArrayPosition] += steps; 
+            playerPositions[playerTurns.playersArrayPosition] += steps;
             thePlayer.transform.position = wayPoints[playerPositions[playerTurns.playersArrayPosition]].transform.position;
-            playerCardPos = wayPoints[playerPositions[playerTurns.playersArrayPosition]].tag; 
+            playerCardPos = wayPoints[playerPositions[playerTurns.playersArrayPosition]].tag;
             index = FindBoardSpaceIndexByTag(playerCardPos);
-            Debug.Log("Index is: "+ index); 
+            Debug.Log("Index is: " + index);
 
-            ViewCardScript.cardIndex = index; 
+            ViewCardScript.cardIndex = index;
 
             string playerTag = thePlayer.tag;
             Debug.Log("Card pos of " + playerTag + ": " + playerCardPos);
 
-            if(playerCardPos != "opportunityKnocks" || playerCardPos != "potLuck")
-            {
-                DelayScene(); 
-            }
-
-            else
-            {
-                if(wayPoints[playerPositions[playerTurns.playersArrayPosition]].tag == "potLuck")
-                {
-                    Debug.Log("PotLuck"); 
-                    potOrOpportunity = "pot"; 
-                    DelayScenePotOrOpportunity(); 
-                }
-
-                else if(wayPoints[playerPositions[playerTurns.playersArrayPosition]].tag == "opportunityKnocks")
-                {
-                    Debug.Log("OpportunityKnocks"); 
-                    potOrOpportunity = "opportunity"; 
-                    DelayScenePotOrOpportunity();
-                }
-            }
-            
-
-
+            // Handle special board spaces
+            HandleSpecialSpaces(thePlayer);
         }
- 
+    }
+
+    // This function handles special spaces like PotLuck and OpportunityKnocks
+    private void HandleSpecialSpaces(GameObject thePlayer)
+    {
+        if (playerCardPos != "opportunityKnocks" && playerCardPos != "potLuck")
+        {
+            DelayScene();
+        }
+        else
+        {
+            if (wayPoints[playerPositions[playerTurns.playersArrayPosition]].tag == "potLuck")
+            {
+                Debug.Log("PotLuck");
+                potOrOpportunity = "pot";
+                DelayScenePotOrOpportunity();
+            }
+            else if (wayPoints[playerPositions[playerTurns.playersArrayPosition]].tag == "opportunityKnocks")
+            {
+                Debug.Log("OpportunityKnocks");
+                potOrOpportunity = "opportunity";
+                DelayScenePotOrOpportunity();
+            }
+        }
     }
 
     // This function will find the index of the board space based on its tag
@@ -168,28 +116,27 @@ public class FollowBoardPath : MonoBehaviour
             .FindIndex(space => space.property == tagToFind);  // Match the tag with the 'property' field of BoardSpace
     }
 
-
-
-
+    // Delay the scene transition to the "View Card" scene
     public void DelayScene()
     {
-        Invoke(nameof(LoadViewCardScene), 3f); 
+        Invoke(nameof(LoadViewCardScene), 3f);
     }
 
+    // Scene transition to "View Card"
     private void LoadViewCardScene()
     {
-        SceneManager.LoadScene("View Card"); 
+        SceneManager.LoadScene("View Card");
     }
 
+    // Delay the scene transition to the "PotOrOpportunity" scene
     public void DelayScenePotOrOpportunity()
     {
-        Invoke(nameof(LoadViewCardScene), 3f); 
+        Invoke(nameof(LoadPotOrOpportunityScene), 3f);
     }
 
+    // Scene transition to "PotOrOpportunity"
     private void LoadPotOrOpportunityScene()
     {
-        SceneManager.LoadScene("PotOrOpportunity"); 
+        SceneManager.LoadScene("PotOrOpportunity");
     }
-
-
 }

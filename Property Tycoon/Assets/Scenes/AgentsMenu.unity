@@ -450,6 +450,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 177640815}
+  - component: {fileID: 177640816}
   m_Layer: 0
   m_Name: MainMenuController
   m_TagString: Untagged
@@ -472,6 +473,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &177640816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 177640814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70e794f044cb54d1b97c560262b5ebd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  onePlayerButton: {fileID: 190172452}
+  twoPlayerButton: {fileID: 264790805}
+  threePlayerButton: {fileID: 803493128}
+  fourPlayerButton: {fileID: 508517891}
+  fivePlayerButton: {fileID: 499304407}
 --- !u!1 &190172450
 GameObject:
   m_ObjectHideFlags: 0
