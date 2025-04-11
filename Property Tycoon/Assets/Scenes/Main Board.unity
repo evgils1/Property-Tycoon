@@ -446,6 +446,95 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &5048903
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5048905}
+  - component: {fileID: 5048904}
+  m_Layer: 0
+  m_Name: AIAgent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &5048904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5048903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71c672248f25e4875829c903e8483b91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  aiName: AI Agent
+  money: 1500
+  currentWaypointIndex: 0
+  waypoints:
+  - {fileID: 741545202}
+  - {fileID: 1286457993}
+  - {fileID: 279513571}
+  - {fileID: 404967318}
+  - {fileID: 1617957319}
+  - {fileID: 1091811702}
+  - {fileID: 1471936310}
+  - {fileID: 1248221622}
+  - {fileID: 244706033}
+  - {fileID: 1915523661}
+  - {fileID: 1413033787}
+  - {fileID: 1008665872}
+  - {fileID: 65004362}
+  - {fileID: 659565685}
+  - {fileID: 1771060171}
+  - {fileID: 691194280}
+  - {fileID: 1450072229}
+  - {fileID: 950977544}
+  - {fileID: 550245840}
+  - {fileID: 2095085688}
+  - {fileID: 2084724109}
+  - {fileID: 914739198}
+  - {fileID: 1910874790}
+  - {fileID: 698687733}
+  - {fileID: 1824839978}
+  - {fileID: 1904661552}
+  - {fileID: 1180950392}
+  - {fileID: 1717860359}
+  - {fileID: 1589144822}
+  - {fileID: 1411148229}
+  - {fileID: 386327599}
+  - {fileID: 1291752285}
+  - {fileID: 1004939537}
+  - {fileID: 251442586}
+  - {fileID: 988755676}
+  - {fileID: 1571926697}
+  - {fileID: 155868464}
+  - {fileID: 829997794}
+  - {fileID: 1636569216}
+  - {fileID: 171390009}
+  - {fileID: 387314686}
+--- !u!4 &5048905
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5048903}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &27550802
 GameObject:
   m_ObjectHideFlags: 0
@@ -626,6 +715,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd0625e321b33514b8ab99022d57a4ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  propertyUIPanels: []
 --- !u!1 &36833195
 GameObject:
   m_ObjectHideFlags: 0
@@ -5885,8 +5975,11 @@ MonoBehaviour:
   - {fileID: 171390009}
   - {fileID: 387314686}
   cardsScript: {fileID: 0}
+  boardClass: {fileID: 0}
   playerTurns: {fileID: 1561623548}
   playerPositions: 0000000000000000000000000000000000000000
+  cardScript: {fileID: 0}
+  gameManager: {fileID: 0}
 --- !u!212 &502969589
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -7202,8 +7295,11 @@ MonoBehaviour:
   - {fileID: 171390009}
   - {fileID: 387314686}
   cardsScript: {fileID: 0}
+  boardClass: {fileID: 0}
   playerTurns: {fileID: 1561623548}
   playerPositions: 0000000000000000000000000000000000000000
+  cardScript: {fileID: 0}
+  gameManager: {fileID: 0}
 --- !u!212 &638843700
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -7344,8 +7440,11 @@ MonoBehaviour:
   - {fileID: 171390009}
   - {fileID: 387314686}
   cardsScript: {fileID: 0}
+  boardClass: {fileID: 0}
   playerTurns: {fileID: 1561623548}
   playerPositions: 0000000000000000000000000000000000000000
+  cardScript: {fileID: 0}
+  gameManager: {fileID: 0}
 --- !u!212 &647501551
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -7894,8 +7993,11 @@ MonoBehaviour:
   - {fileID: 171390009}
   - {fileID: 387314686}
   cardsScript: {fileID: 0}
+  boardClass: {fileID: 0}
   playerTurns: {fileID: 1561623548}
   playerPositions: 0000000000000000000000000000000000000000
+  cardScript: {fileID: 0}
+  gameManager: {fileID: 0}
 --- !u!212 &703081264
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -8866,8 +8968,11 @@ MonoBehaviour:
   - {fileID: 171390009}
   - {fileID: 387314686}
   cardsScript: {fileID: 0}
+  boardClass: {fileID: 0}
   playerTurns: {fileID: 1561623548}
   playerPositions: 0000000000000000000000000000000000000000
+  cardScript: {fileID: 0}
+  gameManager: {fileID: 0}
 --- !u!1 &802773110
 GameObject:
   m_ObjectHideFlags: 0
@@ -11194,6 +11299,95 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &941475783
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 941475785}
+  - component: {fileID: 941475784}
+  m_Layer: 0
+  m_Name: AIAgent (4)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &941475784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941475783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71c672248f25e4875829c903e8483b91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  aiName: AI Agent
+  money: 1500
+  currentWaypointIndex: 0
+  waypoints:
+  - {fileID: 741545202}
+  - {fileID: 1286457993}
+  - {fileID: 279513571}
+  - {fileID: 404967318}
+  - {fileID: 1617957319}
+  - {fileID: 1091811702}
+  - {fileID: 1471936310}
+  - {fileID: 1248221622}
+  - {fileID: 244706033}
+  - {fileID: 1915523661}
+  - {fileID: 1413033787}
+  - {fileID: 1008665872}
+  - {fileID: 65004362}
+  - {fileID: 659565685}
+  - {fileID: 1771060171}
+  - {fileID: 691194280}
+  - {fileID: 1450072229}
+  - {fileID: 950977544}
+  - {fileID: 550245840}
+  - {fileID: 2095085688}
+  - {fileID: 2084724109}
+  - {fileID: 914739198}
+  - {fileID: 1910874790}
+  - {fileID: 698687733}
+  - {fileID: 1824839978}
+  - {fileID: 1904661552}
+  - {fileID: 1180950392}
+  - {fileID: 1717860359}
+  - {fileID: 1589144822}
+  - {fileID: 1411148229}
+  - {fileID: 386327599}
+  - {fileID: 1291752285}
+  - {fileID: 1004939537}
+  - {fileID: 251442586}
+  - {fileID: 988755676}
+  - {fileID: 1571926697}
+  - {fileID: 155868464}
+  - {fileID: 829997794}
+  - {fileID: 1636569216}
+  - {fileID: 171390009}
+  - {fileID: 387314686}
+--- !u!4 &941475785
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941475783}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &943127435
 GameObject:
   m_ObjectHideFlags: 0
@@ -14069,6 +14263,67 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1221742730
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1221742731}
+  - component: {fileID: 1221742732}
+  - component: {fileID: 1221742733}
+  m_Layer: 0
+  m_Name: GameController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1221742731
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1221742730}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1221742732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1221742730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e331d9e0be2354cb1bff31ae759a6b67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  aiAgent: {fileID: 0}
+--- !u!114 &1221742733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1221742730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6be83e03dcc529745b11c02a7f4a5add, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  players: []
+  currentPlayerIndex: 0
+  playerPositionFiles: []
 --- !u!1 &1248221622
 GameObject:
   m_ObjectHideFlags: 0
@@ -14340,8 +14595,11 @@ MonoBehaviour:
   - {fileID: 171390009}
   - {fileID: 387314686}
   cardsScript: {fileID: 0}
+  boardClass: {fileID: 0}
   playerTurns: {fileID: 1561623548}
   playerPositions: 0000000000000000000000000000000000000000
+  cardScript: {fileID: 0}
+  gameManager: {fileID: 0}
 --- !u!4 &1284521288
 Transform:
   m_ObjectHideFlags: 0
@@ -15227,6 +15485,95 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1380733990
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1380733992}
+  - component: {fileID: 1380733991}
+  m_Layer: 0
+  m_Name: AIAgent (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1380733991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380733990}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71c672248f25e4875829c903e8483b91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  aiName: AI Agent
+  money: 1500
+  currentWaypointIndex: 0
+  waypoints:
+  - {fileID: 741545202}
+  - {fileID: 1286457993}
+  - {fileID: 279513571}
+  - {fileID: 404967318}
+  - {fileID: 1617957319}
+  - {fileID: 1091811702}
+  - {fileID: 1471936310}
+  - {fileID: 1248221622}
+  - {fileID: 244706033}
+  - {fileID: 1915523661}
+  - {fileID: 1413033787}
+  - {fileID: 1008665872}
+  - {fileID: 65004362}
+  - {fileID: 659565685}
+  - {fileID: 1771060171}
+  - {fileID: 691194280}
+  - {fileID: 1450072229}
+  - {fileID: 950977544}
+  - {fileID: 550245840}
+  - {fileID: 2095085688}
+  - {fileID: 2084724109}
+  - {fileID: 914739198}
+  - {fileID: 1910874790}
+  - {fileID: 698687733}
+  - {fileID: 1824839978}
+  - {fileID: 1904661552}
+  - {fileID: 1180950392}
+  - {fileID: 1717860359}
+  - {fileID: 1589144822}
+  - {fileID: 1411148229}
+  - {fileID: 386327599}
+  - {fileID: 1291752285}
+  - {fileID: 1004939537}
+  - {fileID: 251442586}
+  - {fileID: 988755676}
+  - {fileID: 1571926697}
+  - {fileID: 155868464}
+  - {fileID: 829997794}
+  - {fileID: 1636569216}
+  - {fileID: 171390009}
+  - {fileID: 387314686}
+--- !u!4 &1380733992
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380733990}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1408474242
 GameObject:
   m_ObjectHideFlags: 0
@@ -19634,6 +19981,95 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1747425662
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1747425664}
+  - component: {fileID: 1747425663}
+  m_Layer: 0
+  m_Name: AIAgent (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1747425663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1747425662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71c672248f25e4875829c903e8483b91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  aiName: AI Agent
+  money: 1500
+  currentWaypointIndex: 0
+  waypoints:
+  - {fileID: 741545202}
+  - {fileID: 1286457993}
+  - {fileID: 279513571}
+  - {fileID: 404967318}
+  - {fileID: 1617957319}
+  - {fileID: 1091811702}
+  - {fileID: 1471936310}
+  - {fileID: 1248221622}
+  - {fileID: 244706033}
+  - {fileID: 1915523661}
+  - {fileID: 1413033787}
+  - {fileID: 1008665872}
+  - {fileID: 65004362}
+  - {fileID: 659565685}
+  - {fileID: 1771060171}
+  - {fileID: 691194280}
+  - {fileID: 1450072229}
+  - {fileID: 950977544}
+  - {fileID: 550245840}
+  - {fileID: 2095085688}
+  - {fileID: 2084724109}
+  - {fileID: 914739198}
+  - {fileID: 1910874790}
+  - {fileID: 698687733}
+  - {fileID: 1824839978}
+  - {fileID: 1904661552}
+  - {fileID: 1180950392}
+  - {fileID: 1717860359}
+  - {fileID: 1589144822}
+  - {fileID: 1411148229}
+  - {fileID: 386327599}
+  - {fileID: 1291752285}
+  - {fileID: 1004939537}
+  - {fileID: 251442586}
+  - {fileID: 988755676}
+  - {fileID: 1571926697}
+  - {fileID: 155868464}
+  - {fileID: 829997794}
+  - {fileID: 1636569216}
+  - {fileID: 171390009}
+  - {fileID: 387314686}
+--- !u!4 &1747425664
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1747425662}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1747592379
 GameObject:
   m_ObjectHideFlags: 0
@@ -21537,6 +21973,92 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1907196512}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1926079415
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1926079416}
+  - component: {fileID: 1926079417}
+  m_Layer: 0
+  m_Name: TileManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1926079416
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1926079415}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1926079417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1926079415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 302f021abb20c4cf28fb3577cbf98735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waypoints:
+  - {fileID: 741545202}
+  - {fileID: 1286457993}
+  - {fileID: 279513571}
+  - {fileID: 404967318}
+  - {fileID: 1617957319}
+  - {fileID: 1091811702}
+  - {fileID: 1471936310}
+  - {fileID: 1248221622}
+  - {fileID: 244706033}
+  - {fileID: 1915523661}
+  - {fileID: 1413033787}
+  - {fileID: 1008665872}
+  - {fileID: 65004362}
+  - {fileID: 659565685}
+  - {fileID: 1771060171}
+  - {fileID: 691194280}
+  - {fileID: 1450072229}
+  - {fileID: 950977544}
+  - {fileID: 550245840}
+  - {fileID: 2095085688}
+  - {fileID: 2084724109}
+  - {fileID: 914739198}
+  - {fileID: 1910874790}
+  - {fileID: 698687733}
+  - {fileID: 1824839978}
+  - {fileID: 1904661552}
+  - {fileID: 1180950392}
+  - {fileID: 1717860359}
+  - {fileID: 1589144822}
+  - {fileID: 1411148229}
+  - {fileID: 386327599}
+  - {fileID: 1291752285}
+  - {fileID: 1004939537}
+  - {fileID: 251442586}
+  - {fileID: 988755676}
+  - {fileID: 1571926697}
+  - {fileID: 155868464}
+  - {fileID: 829997794}
+  - {fileID: 1636569216}
+  - {fileID: 171390009}
+  - {fileID: 387314686}
 --- !u!1 &1930405597
 GameObject:
   m_ObjectHideFlags: 0
@@ -23988,6 +24510,95 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &2128494687
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2128494689}
+  - component: {fileID: 2128494688}
+  m_Layer: 0
+  m_Name: AIAgent (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2128494688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2128494687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71c672248f25e4875829c903e8483b91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  aiName: AI Agent
+  money: 1500
+  currentWaypointIndex: 0
+  waypoints:
+  - {fileID: 741545202}
+  - {fileID: 1286457993}
+  - {fileID: 279513571}
+  - {fileID: 404967318}
+  - {fileID: 1617957319}
+  - {fileID: 1091811702}
+  - {fileID: 1471936310}
+  - {fileID: 1248221622}
+  - {fileID: 244706033}
+  - {fileID: 1915523661}
+  - {fileID: 1413033787}
+  - {fileID: 1008665872}
+  - {fileID: 65004362}
+  - {fileID: 659565685}
+  - {fileID: 1771060171}
+  - {fileID: 691194280}
+  - {fileID: 1450072229}
+  - {fileID: 950977544}
+  - {fileID: 550245840}
+  - {fileID: 2095085688}
+  - {fileID: 2084724109}
+  - {fileID: 914739198}
+  - {fileID: 1910874790}
+  - {fileID: 698687733}
+  - {fileID: 1824839978}
+  - {fileID: 1904661552}
+  - {fileID: 1180950392}
+  - {fileID: 1717860359}
+  - {fileID: 1589144822}
+  - {fileID: 1411148229}
+  - {fileID: 386327599}
+  - {fileID: 1291752285}
+  - {fileID: 1004939537}
+  - {fileID: 251442586}
+  - {fileID: 988755676}
+  - {fileID: 1571926697}
+  - {fileID: 155868464}
+  - {fileID: 829997794}
+  - {fileID: 1636569216}
+  - {fileID: 171390009}
+  - {fileID: 387314686}
+--- !u!4 &2128494689
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2128494687}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2133548224
 GameObject:
   m_ObjectHideFlags: 0
@@ -24447,3 +25058,10 @@ SceneRoots:
   - {fileID: 4440502}
   - {fileID: 1588096444}
   - {fileID: 2014268805}
+  - {fileID: 5048905}
+  - {fileID: 1380733992}
+  - {fileID: 2128494689}
+  - {fileID: 1747425664}
+  - {fileID: 941475785}
+  - {fileID: 1221742731}
+  - {fileID: 1926079416}

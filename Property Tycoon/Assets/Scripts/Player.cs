@@ -6,17 +6,15 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    public bool IsAI;  // Flag to determine if the player is AI or human
+    public string name;
+    public int currentPosition;
     public GameObject[] Players;
     public TextMeshProUGUI PlayerBalance;
     BoardSpace Space;
     public bool isBankrupt = false;
     private int currentPlayerIndex = 0;
     public GameObject[] playerMarkers;
-
-  
- 
-
-    public int currentPosition;
 
 
     private void Start() ///game setup
