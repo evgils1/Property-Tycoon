@@ -13,8 +13,15 @@ public class Player : MonoBehaviour
     private int currentPlayerIndex = 0;
     public GameObject[] playerMarkers;
 
+    public GameObject[] playerMarkers;
+ 
+
+    public int currentPosition;
+
+
     private void Start() ///game setup
     {
+        //GameManager.instance.SetPlayerPosition(this, currentPosition);
         BankManager.instance.RegisterPlayer(this);
 
         foreach (GameObject marker in playerMarkers)
@@ -27,6 +34,22 @@ public class Player : MonoBehaviour
     {
         BankManager.instance.PayGo(this);
     }
+    public void LandOnProperty(int propertyPosition)
+    {
+        BoardSpace space = BoardManager.Instance.GetSpaceAt(propertyPosition);
+        if (Space.Owner == null)
+        {
+            PropertyPopupManager.Instance.ShowPopup(space);
+
+        }
+    }
+
+    public void UpdatePosition(int newPosition)
+    {
+        currentPosition = newPosition;
+
+
+    }
 
     public void BuyProperty(int cost)
     {
@@ -38,6 +61,7 @@ public class Player : MonoBehaviour
         if (BankManager.instance.TransferFromPlayer(this, cost))
         {
             Space.Owner = this;
+            
             Debug.Log($"{gameObject.name} bought {Space.propName} for ${Space.cost}.");
             EnablePlayerMarker(Space.position);
 

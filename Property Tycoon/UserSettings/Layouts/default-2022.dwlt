@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_PixelRect:
     serializedVersion: 2
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 <<<<<<< HEAD
     x: 0
@@ -51,14 +52,21 @@ MonoBehaviour:
     serializedVersion: 2
 =======
 >>>>>>> Stashed changes
+=======
+>>>>>>> PopUp
     x: 0
     y: 43
     width: 1920
     height: 989
   m_ShowMode: 4
+<<<<<<< HEAD
 <<<<<<< Updated upstream
   m_Title: Project
   m_RootView: {fileID: 5}
+=======
+  m_Title: Inspector
+  m_RootView: {fileID: 4}
+>>>>>>> PopUp
   m_MinSize: {x: 875, y: 321}
 >>>>>>> 9bca440f6f3909dc1e5feab9ef9d14d6a71ec4d4
 =======
@@ -69,6 +77,61 @@ MonoBehaviour:
   m_MaxSize: {x: 10000, y: 10000}
   m_Maximized: 1
 --- !u!114 &2
+<<<<<<< HEAD
+=======
+MonoBehaviour:
+  m_ObjectHideFlags: 52
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: GameView
+  m_EditorClassIdentifier: 
+  m_Children: []
+  m_Position:
+    serializedVersion: 2
+    x: 0
+    y: 626
+    width: 523
+    height: 313
+  m_MinSize: {x: 101, y: 121}
+  m_MaxSize: {x: 4001, y: 4021}
+  m_ActualView: {fileID: 15}
+  m_Panes:
+  - {fileID: 15}
+  m_Selected: 0
+  m_LastSelected: 0
+--- !u!114 &3
+MonoBehaviour:
+  m_ObjectHideFlags: 52
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 12010, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Children:
+  - {fileID: 14}
+  - {fileID: 2}
+  m_Position:
+    serializedVersion: 2
+    x: 1397
+    y: 0
+    width: 523
+    height: 939
+  m_MinSize: {x: 100, y: 100}
+  m_MaxSize: {x: 8096, y: 16192}
+  vertical: 1
+  controlID: 332
+  draggingID: 0
+--- !u!114 &4
+>>>>>>> PopUp
 MonoBehaviour:
   m_ObjectHideFlags: 52
   m_CorrespondingSourceObject: {fileID: 0}
@@ -81,9 +144,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Children:
+<<<<<<< HEAD
   - {fileID: 3}
   - {fileID: 5}
   - {fileID: 4}
+=======
+  - {fileID: 5}
+  - {fileID: 7}
+  - {fileID: 6}
+>>>>>>> PopUp
   m_Position:
     serializedVersion: 2
     x: 0
@@ -101,7 +170,11 @@ MonoBehaviour:
   m_TopViewHeight: 30
   m_UseBottomView: 1
   m_BottomViewHeight: 20
+<<<<<<< HEAD
 --- !u!114 &3
+=======
+--- !u!114 &5
+>>>>>>> PopUp
 MonoBehaviour:
   m_ObjectHideFlags: 52
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,7 +200,11 @@ MonoBehaviour:
   m_MinSize: {x: 0, y: 0}
   m_MaxSize: {x: 0, y: 0}
   m_LastLoadedLayoutName: 
+<<<<<<< HEAD
 --- !u!114 &4
+=======
+--- !u!114 &6
+>>>>>>> PopUp
 MonoBehaviour:
   m_ObjectHideFlags: 52
   m_CorrespondingSourceObject: {fileID: 0}
@@ -233,12 +310,16 @@ MonoBehaviour:
     height: 20
   m_MinSize: {x: 0, y: 0}
   m_MaxSize: {x: 0, y: 0}
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 >>>>>>> 9bca440f6f3909dc1e5feab9ef9d14d6a71ec4d4
 --- !u!114 &8
 =======
 --- !u!114 &5
 >>>>>>> Stashed changes
+=======
+--- !u!114 &7
+>>>>>>> PopUp
 MonoBehaviour:
   m_ObjectHideFlags: 52
   m_CorrespondingSourceObject: {fileID: 0}
@@ -251,7 +332,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Children:
+<<<<<<< HEAD
   - {fileID: 6}
+=======
+  - {fileID: 8}
+>>>>>>> PopUp
   m_Position:
     serializedVersion: 2
     x: 0
@@ -273,6 +358,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 100}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 1
+<<<<<<< HEAD
   controlID: 134
   draggingID: 0
 <<<<<<< Updated upstream
@@ -331,6 +417,9 @@ MonoBehaviour:
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
   controlID: 88
+=======
+  controlID: 121
+>>>>>>> PopUp
   draggingID: 0
 --- !u!114 &8
 MonoBehaviour:
@@ -346,17 +435,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Children:
   - {fileID: 9}
+<<<<<<< HEAD
   - {fileID: 10}
+=======
+  - {fileID: 3}
+>>>>>>> PopUp
   m_Position:
     serializedVersion: 2
     x: 0
     y: 0
+<<<<<<< HEAD
     width: 1397
     height: 579
   m_MinSize: {x: 200, y: 50}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
   controlID: 44
+=======
+    width: 1920
+    height: 939
+  m_MinSize: {x: 300, y: 100}
+  m_MaxSize: {x: 24288, y: 16192}
+  vertical: 0
+  controlID: 122
+>>>>>>> PopUp
   draggingID: 0
 --- !u!114 &9
 MonoBehaviour:
@@ -367,6 +469,61 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 1
+<<<<<<< HEAD
+=======
+  m_Script: {fileID: 12010, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Children:
+  - {fileID: 10}
+  - {fileID: 13}
+  m_Position:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1397
+    height: 939
+  m_MinSize: {x: 200, y: 100}
+  m_MaxSize: {x: 16192, y: 16192}
+  vertical: 1
+  controlID: 64
+  draggingID: 0
+--- !u!114 &10
+MonoBehaviour:
+  m_ObjectHideFlags: 52
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 1
+  m_Script: {fileID: 12010, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Children:
+  - {fileID: 11}
+  - {fileID: 12}
+  m_Position:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1397
+    height: 579
+  m_MinSize: {x: 200, y: 50}
+  m_MaxSize: {x: 16192, y: 8096}
+  vertical: 0
+  controlID: 65
+  draggingID: 0
+--- !u!114 &11
+MonoBehaviour:
+  m_ObjectHideFlags: 52
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 1
+>>>>>>> PopUp
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
 <<<<<<< HEAD
   m_Name: SceneView
@@ -403,7 +560,11 @@ MonoBehaviour:
   - {fileID: 14}
   m_Selected: 0
   m_LastSelected: 0
+<<<<<<< HEAD
 --- !u!114 &10
+=======
+--- !u!114 &12
+>>>>>>> PopUp
 MonoBehaviour:
   m_ObjectHideFlags: 52
   m_CorrespondingSourceObject: {fileID: 0}
@@ -422,20 +583,30 @@ MonoBehaviour:
     y: 0
     width: 1090
     height: 579
+<<<<<<< HEAD
   m_MinSize: {x: 202, y: 221}
   m_MaxSize: {x: 4002, y: 4021}
   m_ActualView: {fileID: 15}
+=======
+  m_MinSize: {x: 200, y: 200}
+  m_MaxSize: {x: 4000, y: 4000}
+  m_ActualView: {fileID: 16}
+>>>>>>> PopUp
   m_Panes:
   - {fileID: 13}
   - {fileID: 15}
   m_Selected: 1
   m_LastSelected: 0
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 --- !u!114 &14
 >>>>>>> 9bca440f6f3909dc1e5feab9ef9d14d6a71ec4d4
 =======
 --- !u!114 &11
 >>>>>>> Stashed changes
+=======
+--- !u!114 &13
+>>>>>>> PopUp
 MonoBehaviour:
   m_ObjectHideFlags: 52
   m_CorrespondingSourceObject: {fileID: 0}
@@ -459,10 +630,15 @@ MonoBehaviour:
     y: 579
     width: 1397
     height: 360
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 >>>>>>> 9bca440f6f3909dc1e5feab9ef9d14d6a71ec4d4
   m_MinSize: {x: 231, y: 271}
   m_MaxSize: {x: 10001, y: 10021}
+=======
+  m_MinSize: {x: 100, y: 100}
+  m_MaxSize: {x: 4000, y: 4000}
+>>>>>>> PopUp
   m_ActualView: {fileID: 19}
 =======
   m_MinSize: {x: 101, y: 121}
@@ -470,12 +646,21 @@ MonoBehaviour:
   m_ActualView: {fileID: 17}
 >>>>>>> Stashed changes
   m_Panes:
+<<<<<<< HEAD
   - {fileID: 16}
   - {fileID: 17}
   - {fileID: 18}
   m_Selected: 1
   m_LastSelected: 0
 --- !u!114 &12
+=======
+  - {fileID: 18}
+  - {fileID: 19}
+  - {fileID: 20}
+  m_Selected: 1
+  m_LastSelected: 0
+--- !u!114 &14
+>>>>>>> PopUp
 MonoBehaviour:
   m_ObjectHideFlags: 52
   m_CorrespondingSourceObject: {fileID: 0}
@@ -490,6 +675,7 @@ MonoBehaviour:
   m_Children: []
   m_Position:
     serializedVersion: 2
+<<<<<<< HEAD
 <<<<<<< HEAD
     x: 1340
     y: 0
@@ -517,6 +703,20 @@ MonoBehaviour:
 <<<<<<< Updated upstream
 <<<<<<< HEAD
 --- !u!114 &12
+=======
+    x: 0
+    y: 0
+    width: 523
+    height: 626
+  m_MinSize: {x: 275, y: 50}
+  m_MaxSize: {x: 4000, y: 4000}
+  m_ActualView: {fileID: 21}
+  m_Panes:
+  - {fileID: 21}
+  m_Selected: 0
+  m_LastSelected: 0
+--- !u!114 &15
+>>>>>>> PopUp
 MonoBehaviour:
   m_ObjectHideFlags: 52
   m_CorrespondingSourceObject: {fileID: 0}
@@ -524,6 +724,7 @@ MonoBehaviour:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
+<<<<<<< HEAD
   m_EditorHideFlags: 1
   m_Script: {fileID: 12015, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
@@ -540,6 +741,24 @@ MonoBehaviour:
     y: 72
     width: 998
     height: 490
+=======
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 12015, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_MinSize: {x: 100, y: 100}
+  m_MaxSize: {x: 4000, y: 4000}
+  m_TitleContent:
+    m_Text: Game
+    m_Image: {fileID: -6423792434712278376, guid: 0000000000000000d000000000000000, type: 0}
+    m_Tooltip: 
+  m_Pos:
+    serializedVersion: 2
+    x: 1397
+    y: 699
+    width: 522
+    height: 292
+>>>>>>> PopUp
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -550,15 +769,24 @@ MonoBehaviour:
     m_LastAppliedPresetName: Default
     m_SaveData: []
     m_OverlaysVisible: 1
+<<<<<<< HEAD
   m_SerializedViewNames:
   - UnityEditor.DeviceSimulation.SimulatorWindow
   m_SerializedViewValues:
   - /Users/manuelajude/Documents/GitHub/Property-Tycoon/Property Tycoon/Library/PlayModeViewStates/bf5a5818b80884fa3962b5d67efe214c
+=======
+  m_SerializedViewNames: []
+  m_SerializedViewValues: []
+>>>>>>> PopUp
   m_PlayModeViewName: GameView
   m_ShowGizmos: 0
   m_TargetDisplay: 0
   m_ClearColor: {r: 0, g: 0, b: 0, a: 0}
+<<<<<<< HEAD
   m_TargetSize: {x: 1996, y: 938}
+=======
+  m_TargetSize: {x: 522, y: 271}
+>>>>>>> PopUp
   m_TextureFilterMode: 0
   m_TextureHideFlags: 61
   m_RenderIMGUI: 1
@@ -573,10 +801,17 @@ MonoBehaviour:
     m_VRangeLocked: 0
     hZoomLockedByDefault: 0
     vZoomLockedByDefault: 0
+<<<<<<< HEAD
     m_HBaseRangeMin: -499
     m_HBaseRangeMax: 499
     m_VBaseRangeMin: -234.5
     m_VBaseRangeMax: 234.5
+=======
+    m_HBaseRangeMin: -261
+    m_HBaseRangeMax: 261
+    m_VBaseRangeMin: -135.5
+    m_VBaseRangeMax: 135.5
+>>>>>>> PopUp
     m_HAllowExceedBaseRangeMin: 1
     m_HAllowExceedBaseRangeMax: 1
     m_VAllowExceedBaseRangeMin: 1
@@ -585,7 +820,11 @@ MonoBehaviour:
     m_HSlider: 0
     m_VSlider: 0
     m_IgnoreScrollWheelUntilClicked: 0
+<<<<<<< HEAD
     m_EnableMouseInput: 0
+=======
+    m_EnableMouseInput: 1
+>>>>>>> PopUp
     m_EnableSliderZoomHorizontal: 0
     m_EnableSliderZoomVertical: 0
     m_UniformScale: 1
@@ -594,16 +833,24 @@ MonoBehaviour:
       serializedVersion: 2
       x: 0
       y: 21
+<<<<<<< HEAD
       width: 998
       height: 469
     m_Scale: {x: 1, y: 1}
     m_Translation: {x: 499, y: 234.5}
+=======
+      width: 522
+      height: 271
+    m_Scale: {x: 1, y: 1}
+    m_Translation: {x: 261, y: 135.5}
+>>>>>>> PopUp
     m_MarginLeft: 0
     m_MarginRight: 0
     m_MarginTop: 0
     m_MarginBottom: 0
     m_LastShownAreaInsideMargins:
       serializedVersion: 2
+<<<<<<< HEAD
       x: -499
       y: -234.5
       width: 998
@@ -681,6 +928,20 @@ MonoBehaviour:
   m_WindowGUID: 4c969a2b90040154d917609493e03593
 --- !u!114 &14
 =======
+=======
+      x: -261
+      y: -135.5
+      width: 522
+      height: 271
+    m_MinimalGUI: 1
+  m_defaultScale: 1
+  m_LastWindowPixelSize: {x: 522, y: 292}
+  m_ClearInEditMode: 1
+  m_NoCameraWarning: 1
+  m_LowResolutionForAspectRatios: 01000000000000000000
+  m_XRRenderMode: 0
+  m_RenderTexture: {fileID: 0}
+>>>>>>> PopUp
 --- !u!114 &16
 >>>>>>> 9bca440f6f3909dc1e5feab9ef9d14d6a71ec4d4
 =======
@@ -1077,6 +1338,7 @@ MonoBehaviour:
   m_PlayAudio: 0
   m_AudioPlay: 0
   m_Position:
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 <<<<<<< HEAD
     m_Target: {x: -1.2774262, y: -2.5857503, z: -4.8458357}
@@ -1092,6 +1354,11 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 790.5505, y: 425.99005, z: 26.459574}
 >>>>>>> Stashed changes
+=======
+    m_Target: {x: 89.68797, y: 400.2535, z: 0}
+    speed: 2
+    m_Value: {x: 89.68797, y: 400.2535, z: 0}
+>>>>>>> PopUp
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1154,6 +1421,7 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0.003535381, y: 0.82743055, z: -0.5615328, w: 0.0052097514}
   m_Size:
+<<<<<<< HEAD
     m_Target: 15.77446
     speed: 2
     m_Value: 15.77446
@@ -1173,6 +1441,11 @@ MonoBehaviour:
 =======
     m_Value: 1069.4048
 >>>>>>> Stashed changes
+=======
+    m_Target: 10
+    speed: 2
+    m_Value: 10
+>>>>>>> PopUp
   m_Ortho:
     m_Target: 0
     speed: 2
@@ -1234,9 +1507,15 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
+<<<<<<< HEAD
       m_SelectedIDs: 7c5f0000
       m_LastClickedID: 24444
       m_ExpandedIDs: 30fbffff125f0000
+=======
+      m_SelectedIDs: cc650000
+      m_LastClickedID: 26060
+      m_ExpandedIDs: caefffff6ef5ffffbcf5ffff10f6ffff7cf6ffffc2f6ffff64f7ffffc2f7ffffc4faffffb0690000
+>>>>>>> PopUp
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1252,7 +1531,11 @@ MonoBehaviour:
         m_IsRenaming: 0
         m_OriginalEventType: 11
         m_IsRenamingFilename: 0
+<<<<<<< HEAD
         m_ClientGUIView: {fileID: 9}
+=======
+        m_ClientGUIView: {fileID: 11}
+>>>>>>> PopUp
       m_SearchString: 
     m_ExpandedScenes: []
     m_CurrenRootInstanceID: 0
@@ -1269,6 +1552,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 1
+<<<<<<< HEAD
   m_Script: {fileID: 12015, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: 
@@ -1367,6 +1651,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 1
+=======
+>>>>>>> PopUp
   m_Script: {fileID: 12014, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: 
@@ -1436,6 +1722,7 @@ MonoBehaviour:
     m_IsLocked: 0
   m_FolderTreeState:
     scrollPos: {x: 0, y: 0}
+<<<<<<< HEAD
 <<<<<<< Updated upstream
     m_SelectedIDs: c6610000
     m_LastClickedID: 25030
@@ -1446,6 +1733,11 @@ MonoBehaviour:
     m_LastClickedID: 25042
     m_ExpandedIDs: 00000000bc61000000ca9a3b
 >>>>>>> Stashed changes
+=======
+    m_SelectedIDs: 7e5a0000
+    m_LastClickedID: 23166
+    m_ExpandedIDs: 00000000685a0000825a0000026c000000ca9a3b
+>>>>>>> PopUp
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1473,6 +1765,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 <<<<<<< HEAD
     m_ExpandedIDs: 000000008061000082610000846100008661000088610000
@@ -1482,6 +1775,9 @@ MonoBehaviour:
 =======
     m_ExpandedIDs: 00000000bc610000
 >>>>>>> Stashed changes
+=======
+    m_ExpandedIDs: 00000000685a0000
+>>>>>>> PopUp
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1510,10 +1806,14 @@ MonoBehaviour:
     m_LastClickedInstanceID: 24070
     m_HadKeyboardFocusLastEvent: 1
 <<<<<<< HEAD
+<<<<<<< HEAD
     m_ExpandedInstanceIDs: c623000000000000545b00006e660000
 =======
     m_ExpandedInstanceIDs: c6230000725a0000785a0000585a000086830000aa830000a49a00006887000066870000
 >>>>>>> 9bca440f6f3909dc1e5feab9ef9d14d6a71ec4d4
+=======
+    m_ExpandedInstanceIDs: c6230000725a0000785a0000585a000086830000aa830000a49a000068870000668700007e620000
+>>>>>>> PopUp
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1529,6 +1829,7 @@ MonoBehaviour:
       m_IsRenaming: 0
       m_OriginalEventType: 11
       m_IsRenamingFilename: 1
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 <<<<<<< HEAD
       m_ClientGUIView: {fileID: 10}
@@ -1538,6 +1839,9 @@ MonoBehaviour:
 =======
       m_ClientGUIView: {fileID: 11}
 >>>>>>> Stashed changes
+=======
+      m_ClientGUIView: {fileID: 13}
+>>>>>>> PopUp
     m_CreateAssetUtility:
       m_EndAction: {fileID: 0}
       m_InstanceID: 0
@@ -1545,11 +1849,15 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
     m_NewAssetIndexInList: -1
-    m_ScrollPosition: {x: 0, y: 104}
+    m_ScrollPosition: {x: 0, y: 88}
     m_GridSize: 96
   m_SkipHiddenPackages: 0
   m_DirectoriesAreaWidth: 199
+<<<<<<< HEAD
 --- !u!114 &17
+=======
+--- !u!114 &19
+>>>>>>> PopUp
 MonoBehaviour:
   m_ObjectHideFlags: 52
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1589,7 +1897,11 @@ MonoBehaviour:
     m_LastAppliedPresetName: Default
     m_SaveData: []
     m_OverlaysVisible: 1
+<<<<<<< HEAD
 --- !u!114 &18
+=======
+--- !u!114 &20
+>>>>>>> PopUp
 MonoBehaviour:
   m_ObjectHideFlags: 52
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1625,8 +1937,13 @@ MonoBehaviour:
     m_OverlaysVisible: 1
   m_LockTracker:
     m_IsLocked: 0
+<<<<<<< HEAD
   m_LastSelectedObjectID: -3164
 --- !u!114 &19
+=======
+  m_LastSelectedObjectID: 26060
+--- !u!114 &21
+>>>>>>> PopUp
 MonoBehaviour:
   m_ObjectHideFlags: 52
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1655,8 +1972,12 @@ MonoBehaviour:
     x: 1397
     y: 73
     width: 522
+<<<<<<< HEAD
     height: 918
 >>>>>>> 9bca440f6f3909dc1e5feab9ef9d14d6a71ec4d4
+=======
+    height: 605
+>>>>>>> PopUp
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0

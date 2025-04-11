@@ -11,6 +11,8 @@ public class BoardManager : MonoBehaviour
     public List<BoardSpace> boardSpaces = new();
 
     private Dice Dice;
+
+    public Player currentPlayer;
     
 
     void Awake()
@@ -133,6 +135,16 @@ public class BoardManager : MonoBehaviour
             _ => 25,
         };
         
+
+    }
+
+    public void PlayerMove()
+    {
+        int newPosition = currentPlayer.currentPosition + Dice.diceResult;
+        BoardSpace space = BoardManager.Instance.GetSpaceAt(newPosition);
+
+
+        currentPlayer.LandOnProperty(newPosition);
 
     }
 }
